@@ -1,0 +1,766 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VialCupos S.A.S. — Cupos de Carga Pesada en Colombia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blanco-humo': '#F8FAFC',
+        'on-blanco-humo': '#0F172A',
+        'carbon-oscuro': '#0F172A',
+        'on-carbon-oscuro': '#F8FAFC',
+        'carbon-elevado': '#1E293B',
+        'on-carbon-elevado': '#F8FAFC',
+        'ambar-vial': '#F59E0B',
+        'on-ambar-vial': '#0F172A',
+        'ambar-vial-hover': '#D97706',
+        'on-ambar-vial-hover': '#0F172A',
+        'esmeralda-garantia': '#10B981',
+        'on-esmeralda-garantia': '#0F172A',
+        'esmeralda-tint': '#ECFDF5',
+        'on-esmeralda-tint': '#005236',
+        'esmeralda-dark-badge': '#003824',
+        'on-esmeralda-dark-badge': '#BEFFDB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#EFF1F3',
+        'on-surface-muted': '#3F465C',
+        'text-secondary': '#475569',
+        'text-on-dark-muted': '#CBD5E1',
+        'border-subtle': '#E2E8F0',
+        'border-dark': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-blanco-humo text-on-blanco-humo font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. HEADER FIJO BLANCO CORPORATIVO -->
+    <header class="sticky top-0 z-50 bg-surface text-on-surface border-b border-border-subtle">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo Corporativo -->
+        <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="6" fill="#0F172A"></rect>
+            <path d="M9 25L15.5 11H19.5L26 25H22L17.5 15L13 25H9Z" fill="#F8FAFC"></path>
+            <path d="M14.5 25L18.5 17L22.5 25H14.5Z" fill="#F59E0B"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight leading-none">VIALCUPOS S.A.S.</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Carga Pesada</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#tipos-de-cupo" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">Tipos de Cupo</a>
+          <a href="#respaldo-legal" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">Respaldo Legal</a>
+          <a href="#proceso-de-venta" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">Proceso de Venta</a>
+        </nav>
+
+        <!-- Botón Único Ámbar + Toggle Móvil -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#contactenos" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-ambar-vial hover:bg-ambar-vial-hover text-on-ambar-vial font-label text-label-lg px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon-oscuro">
+            <span data-design-text-token="label-lg">Contáctenos</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-muted text-on-surface border border-border-subtle hover:bg-border-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Móvil -->
+      <nav id="mobile-nav-drawer" hidden aria-label="Navegación móvil" class="md:hidden bg-surface border-t border-border-subtle px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#tipos-de-cupo" data-design-text-token="label-lg" class="mobile-nav-link font-label text-label-lg text-on-surface py-gutter-sm border-b border-border-subtle">Tipos de Cupo</a>
+        <a href="#respaldo-legal" data-design-text-token="label-lg" class="mobile-nav-link font-label text-label-lg text-on-surface py-gutter-sm border-b border-border-subtle">Respaldo Legal</a>
+        <a href="#proceso-de-venta" data-design-text-token="label-lg" class="mobile-nav-link font-label text-label-lg text-on-surface py-gutter-sm">Proceso de Venta</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION OSCURO -->
+      <section id="inicio" class="relative overflow-hidden bg-carbon-oscuro text-on-carbon-oscuro pt-section-sm pb-section-sm md:pt-section-lg md:pb-section-lg border-b border-border-dark">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_c8MCs3t_qzu0Z8-UrxgOi79E9HDbcd8Ypwhot9A2YtiIUKQDjo6E8mCdLjFkXDDZar2p2brV7W0bMSHWcqueXbUrsbpawWKFc9N97A1xa_UcXRwz0OqrVeYG5ui71UFrR9D0sCuzXGNKjmcNqj2VMSPNX7sxTvwtqPu18wxUCNn9fvW53wk5PeuCTRZyb4oedJl7AN8xyrbu_tgELoLEnQZANHZtQZd9buCq2drRWqvhHrCJ_h-9brbRjjc" alt="Tractocamión de carga pesada circulando por autopista colombiana al atardecer" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-right">
+        <div class="absolute inset-0 bg-carbon-oscuro/80 md:bg-transparent md:bg-gradient-to-r md:from-carbon-oscuro md:via-carbon-oscuro/85 md:to-carbon-oscuro/20" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ambar-vial uppercase tracking-wider">
+                Derechos de Reposición en Colombia
+              </span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-carbon-oscuro text-balance">Venta directa de cupos de carga pesada en Colombia con respaldo legal verificado</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-text-on-dark-muted max-w-prose text-pretty">Derechos de reposición y autorizaciones de registro 100% saneados, libres de gravámenes y listos para matrícula inicial ante el RUNT y el Ministerio de Transporte.</p>
+
+          </div>
+
+          <!-- Fila de Acción + Barra de Confianza -->
+          <div class="mt-gutter-lg pt-gutter-lg border-t border-border-dark lg:border-t-0 lg:pt-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-lg">
+            <div class="shrink-0 flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="#contactenos" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-ambar-vial hover:bg-ambar-vial-hover text-on-ambar-vial font-label text-label-lg px-gutter-xl py-gutter-md rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-carbon-oscuro">
+                <span data-design-text-token="label-lg">Contáctenos</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Barra de Confianza -->
+            <div class="lg:ml-auto lg:w-1/2 grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm bg-carbon-oscuro/80 border border-border-dark rounded-md px-gutter-sm py-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-esmeralda-dark-badge text-esmeralda-garantia inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">bolt</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-carbon-oscuro leading-tight">Disponibilidad Inmediata</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm bg-carbon-oscuro/80 border border-border-dark rounded-md px-gutter-sm py-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-esmeralda-dark-badge text-esmeralda-garantia inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">verified</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-carbon-oscuro leading-tight">100% Saneados RUNT</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm bg-carbon-oscuro/80 border border-border-dark rounded-md px-gutter-sm py-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-esmeralda-dark-badge text-esmeralda-garantia inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">gavel</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-carbon-oscuro leading-tight">Trámite Garantizado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TIPOS DE CUPO DISPONIBLES (3 TARJETAS DOCUMENTALES) -->
+      <section id="tipos-de-cupo" class="bg-blanco-humo text-on-blanco-humo py-section-sm md:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="w-full flex flex-col items-center text-center gap-gutter-sm">
+            <span class="w-12 h-1 bg-ambar-vial rounded-full" aria-hidden="true"></span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-blanco-humo text-balance">Tipos de Cupo Disponibles</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+              Autorizaciones de registro vigentes por configuración vehicular según normativa del Ministerio de Transporte.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Tarjeta 1: Cupo C3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-carbon-elevado text-on-carbon-elevado border border-border-dark rounded-lg overflow-hidden flex flex-col justify-between">
+              <div class="bg-carbon-oscuro border-b border-border-dark aspect-video overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDjEyCTwb0Yvo9cMzy3Q9VcPRAxo-h9PGqWIqGjcWdClghsi5_WJCmyfirgic7PehrfT-YWEwQOpCVRzq_jMEYBsUgeWxv_qXrEtSEsYHSod_8vXqAPFFCwwj34KfmOUCpaSeqImWCS0WcMe4mzeuWM5IWEXWnq1lshU7Mvq28uxErmg3nIi2hDKBIhc1jjKnFKCpVXUfxdYoKbxBERHW8L4nS86UoQubiND1JDTVy98l7fw_6r20CRUH3h5o3" alt="Configuración vehicular Cupo C3: Dobletroque de 3 ejes hasta 28 Ton PBV" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-ambar-vial uppercase tracking-wider">Categoría</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-carbon-elevado">Cupo C3</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-carbon-oscuro bg-carbon-oscuro border border-border-dark px-gutter-sm py-gutter-xs rounded">3 Ejes</span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-dark">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">Peso Bruto Vehicular (PBV)</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-elevado tabular-nums text-pretty">Dobletroque / hasta 28 Ton PBV</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted"><br></span>
+                    <!-- COMPONENT: badge-status-dark -->
+                    <span data-component-id="badge-status-dark" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-esmeralda-dark-badge text-on-esmeralda-dark-badge border border-esmeralda-garantia font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm">Listo para matrícula inicial</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tarjeta 2: Cupo C2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-carbon-elevado text-on-carbon-elevado border border-border-dark rounded-lg overflow-hidden flex flex-col justify-between">
+              <div class="bg-carbon-oscuro border-b border-border-dark aspect-video overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkghB3Iki_zh34gOlfWXF7lGMYJR-fo4-S_sF0c4NutlgZsrk1HUjoVVHS7VP_NX4gz7p31XKRxJCJQSmzxfYtr_0Q4EjFYA1oE_zsFJ52uqfBsrQHWO-MCila25YUMV8FmglotBa3RKk-EYrsR_ljS0M0bTUqLH5reGmVxq6uyLmQMZiR0HdnkR0Nw7PVYg1gsTy_XBWtZK0E9FgZsyjkFYE3-TiEU3eGaI5kogPzXJD9WPBwtXnP5_zfPodG" alt="Configuración vehicular Cupo C2: Tractocamión de 2 ejes sin tráiler" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-ambar-vial uppercase tracking-wider">Categoría</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-carbon-elevado">Cupo C2</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-carbon-oscuro bg-carbon-oscuro border border-border-dark px-gutter-sm py-gutter-xs rounded">3 + 1 Ejes</span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-dark">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">Peso Bruto Vehicular (PBV)</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-elevado tabular-nums text-pretty">Tractocamión de 2 ejes / hasta 40 Ton PBV</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    
+                    <!-- COMPONENT: badge-status-dark -->
+                    <span data-component-id="badge-status-dark" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-esmeralda-dark-badge text-on-esmeralda-dark-badge border border-esmeralda-garantia font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm">Listo para matrícula inicial</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tarjeta 3: Cupo C3S3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-carbon-elevado text-on-carbon-elevado border border-border-dark rounded-lg overflow-hidden flex flex-col justify-between">
+              <div class="bg-carbon-oscuro border-b border-border-dark aspect-video overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKn9pZhgnYJZd7XpFX90zOJxJsEtJVj0a5jt5OMkZh7xuehh195orVhcifTaGT_vu2_S1K2jbAKi-91iQ1h5dwXcy1RAUkBNYLuReCg3MbavZBeWgDhb3W3Qku9fJCxCHYe49faTD71wXV_QW8rpIr8ipFasHTIM2aWiJ2DMV16BdcgX2UyrF_-uNPd8WU343x4yiPMGo9qVjAzOGdbOjQdFhKRbMiRMarINYljZUHqCMbLhAQIvSh5kghQGcRKVo" alt="Configuración vehicular Cupo C3S3: Tractocamión de 3 ejes sin tráiler" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-ambar-vial uppercase tracking-wider">Categoría</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-carbon-elevado">Cupo C3S3</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-carbon-oscuro bg-carbon-oscuro border border-border-dark px-gutter-sm py-gutter-xs rounded">3 + 3 Ejes</span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-dark">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">Peso Bruto Vehicular (PBV)</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-elevado tabular-nums text-pretty">Tractocamión de 3 ejes / hasta 52 Ton PBV</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    
+                    <!-- COMPONENT: badge-status-dark -->
+                    <span data-component-id="badge-status-dark" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-esmeralda-dark-badge text-on-esmeralda-dark-badge border border-esmeralda-garantia font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm">Listo para matrícula inicial</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RESPALDO LEGAL Y PROCESO DE VENTA (BANNER HORIZONTAL CON FOTO A LA IZQUIERDA) -->
+      <section id="respaldo-legal" class="relative overflow-hidden bg-carbon-oscuro text-on-carbon-oscuro py-section-sm md:py-section-lg border-y border-border-dark">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtn3sxUolo33dGCm7pAGC3J_0oA-nWlbqI8GZypWCsrYW2NWiCJpc3wiTl_RyUFZNkTOp4YowbzwKgpXER1qGD7EGYRpV0fMnCCbobMiLAy2ou8vxTcc26wHvFZ_NjBBDRFDwiIjXmDciWgLzLAcoWdeEYB7lMyG7UOJ62k8wQSImFVA8KsCbBEUbYp02JguykqSRk-wf0WbP03-vv2RMroFHlHdrrGz_4ovFq-ak6YY87SvtW9YBXEiqV4KcNl9M" alt="Revisión y firma ejecutiva de contratos de cesión de derechos de reposición" aria-hidden="true" class="hidden lg:block absolute inset-y-0 left-0 w-1/2 h-full object-cover object-center">
+        <div class="hidden lg:block absolute inset-0 bg-gradient-to-l from-carbon-oscuro via-carbon-oscuro via-50% to-carbon-oscuro/25" aria-hidden="true"></div>
+
+        <div id="proceso-de-venta" class="relative z-10 max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="lg:w-7/12 lg:ml-auto flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="w-12 h-1 bg-esmeralda-garantia rounded-full" aria-hidden="true"></span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-carbon-oscuro text-balance">Respaldo Legal y Proceso de Venta</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-on-dark-muted max-w-prose text-pretty">
+                Cada derecho de reposición se transfiere mediante protocolo jurídico estructurado, auditoría previa en plataformas oficiales y acompañamiento hasta la radicación final en el organismo de tránsito.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-end pt-gutter-xs">
+              <!-- Lista de 3 Pasos con Íconos Esmeralda -->
+              <ul class="md:col-span-7 flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-esmeralda-garantia shrink-0 mt-0.5" aria-hidden="true">fact_check</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-oscuro">1. Verificación documental ante RUNT y MinTransporte</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">Vigencia de autorización y ausencia de bloqueos o medidas cautelares.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-esmeralda-garantia shrink-0 mt-0.5" aria-hidden="true">draw</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-oscuro">2. Firma de contrato y garantías</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">Cesión formal de derechos con cláusulas de saneamiento y respaldo legal.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-esmeralda-garantia shrink-0 mt-0.5" aria-hidden="true">task_alt</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-oscuro">3. Radicación y entrega efectiva en tránsito</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">Acompañamiento integral hasta la aprobación de la matrícula inicial.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <!-- Compromiso y Sello de Saneamiento -->
+              <div class="md:col-span-5 flex flex-col gap-gutter-sm md:border-l md:border-border-dark md:pl-gutter-lg">
+                <!-- COMPONENT: badge-status-dark -->
+                <span data-component-id="badge-status-dark" data-component-type="badge" data-component-variant="status" role="status" class="w-fit inline-flex items-center gap-gutter-xs bg-esmeralda-dark-badge text-on-esmeralda-dark-badge border border-esmeralda-garantia font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield_lock</span>
+                  <span data-design-text-token="label-sm">Saneamiento Certificado</span>
+                </span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted text-pretty">
+                  Comprometidos con la legalidad, la transparencia y el desarrollo del transporte de carga en Colombia.
+                </p>
+              </div>
+            </div>
+
+            <!-- Imagen visible en móvil/tablet -->
+            <div class="lg:hidden rounded-lg overflow-hidden border border-border-dark">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtn3sxUolo33dGCm7pAGC3J_0oA-nWlbqI8GZypWCsrYW2NWiCJpc3wiTl_RyUFZNkTOp4YowbzwKgpXER1qGD7EGYRpV0fMnCCbobMiLAy2ou8vxTcc26wHvFZ_NjBBDRFDwiIjXmDciWgLzLAcoWdeEYB7lMyG7UOJ62k8wQSImFVA8KsCbBEUbYp02JguykqSRk-wf0WbP03-vv2RMroFHlHdrrGz_4ovFq-ak6YY87SvtW9YBXEiqV4KcNl9M" alt="Revisión y firma ejecutiva de contratos de cesión de derechos de reposición" class="w-full h-56 object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SECCIÓN CONTÁCTENOS -->
+      <section id="contactenos" class="bg-surface-muted text-on-surface py-section-sm md:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Columna Izquierda: Información Corporativa + WhatsApp -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="w-12 h-1 bg-ambar-vial rounded-full" aria-hidden="true"></span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface text-balance">Contáctenos</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+                Indíquenos el tipo de cupo y el organismo de tránsito donde proyecta matricular. Nuestro equipo jurídico y comercial validará disponibilidad inmediata.
+              </p>
+            </div>
+
+            <div class="bg-surface border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-full bg-esmeralda-tint text-on-esmeralda-tint inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">verified_user</span>
+                </span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Atención Directa Corporativa</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+                Si requiere validación urgente de disponibilidad o acompañamiento para matrícula inicial, comuníquese directamente por WhatsApp.
+              </p>
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://wa.me/573100000000?text=Hola%2C%20solicito%20informaci%C3%B3n%20sobre%20disponibilidad%20de%20cupos%20de%20carga%20pesada." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-esmeralda-garantia text-on-esmeralda-garantia font-label text-label-lg px-gutter-lg py-gutter-md rounded transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon-oscuro">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Escribir por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario Directo -->
+          <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg p-gutter-lg md:p-gutter-xl">
+            <form id="contact-form" class="flex flex-col gap-gutter-md" novalidate>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <!-- Nombre -->
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nombre</span>
+                  <input type="text" name="nombre" required placeholder="Nombre completo o razón social" class="w-full rounded border border-border-subtle bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-text-secondary focus:border-carbon-oscuro focus:ring-2 focus:ring-ambar-vial focus:outline-none">
+                </label>
+
+                <!-- Teléfono/WhatsApp -->
+                <!-- COMPONENT: input-field-icon -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Teléfono / WhatsApp</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-text-secondary absolute left-gutter-md pointer-events-none">call</span>
+                    <input type="tel" name="telefono" inputmode="numeric" required placeholder="Ej. 310 456 7890" class="w-full rounded border border-border-subtle bg-surface pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-text-secondary focus:border-carbon-oscuro focus:ring-2 focus:ring-ambar-vial focus:outline-none">
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <!-- Tipo de cupo requerido -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tipo de cupo requerido</span>
+                  <select name="tipo_cupo" required class="w-full rounded border border-border-subtle bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-carbon-oscuro focus:ring-2 focus:ring-ambar-vial focus:outline-none">
+                    <option value>Seleccione una categoría</option>
+                    <option value="C3">Cupo C3 (Dobletroque / hasta 28 Ton PBV)</option>
+                    <option value="C3S1">Cupo C3S1 (Tractocamión 3 ejes + semirremolque 1 eje / hasta 40 Ton PBV)</option>
+                    <option value="C3S3">Cupo C3S3 (Tractocamión 3 ejes + semirremolque 3 ejes / hasta 52 Ton PBV)</option>
+                  </select>
+                </label>
+
+                <!-- Ciudad/Tránsito -->
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ciudad / Tránsito</span>
+                  <input type="text" name="ciudad" required placeholder="Ej. Bogotá D.C. / Medellín / Cali" class="w-full rounded border border-border-subtle bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-text-secondary focus:border-carbon-oscuro focus:ring-2 focus:ring-ambar-vial focus:outline-none">
+                </label>
+              </div>
+
+              <!-- Mensaje -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mensaje</span>
+                <textarea name="mensaje" rows="3" placeholder="Indique cantidad de autorizaciones requeridas o detalles de su trámite de matrícula inicial." class="w-full rounded border border-border-subtle bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-text-secondary focus:border-carbon-oscuro focus:ring-2 focus:ring-ambar-vial focus:outline-none"></textarea>
+              </label>
+
+              <!-- Checkbox Obligatorio Ley 1581 de 2012 -->
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input id="legal-consent" type="checkbox" name="acepta_politicas" required class="mt-0.5 h-4 w-4 rounded border-border-subtle text-carbon-oscuro focus:ring-2 focus:ring-ambar-vial shrink-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+                    Autorizo de manera previa, expresa e informada el tratamiento de mis datos personales conforme a la <button type="button" data-open-legal="privacidad" class="inline text-left underline font-semibold text-on-surface hover:text-ambar-vial-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">Política de Privacidad</button> (Ley 1581 de 2012) y acepto los <button type="button" data-open-legal="terminos" class="inline text-left underline font-semibold text-on-surface hover:text-ambar-vial-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">Términos y Condiciones de Uso</button>.
+                  </span>
+                </label>
+                <p id="consent-error" hidden role="alert" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-muted border border-border-subtle px-gutter-md py-gutter-xs rounded flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-ambar-vial-hover shrink-0" aria-hidden="true">error</span>
+                  <span>Debe autorizar el tratamiento de datos y aceptar los Términos y Condiciones de Uso para enviar su solicitud.</span>
+                </p>
+              </div>
+
+              <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm bg-ambar-vial hover:bg-ambar-vial-hover text-on-ambar-vial font-label text-label-lg px-gutter-xl py-gutter-md rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon-oscuro">
+                  <span data-design-text-token="label-lg">Contáctenos</span>
+                </button>
+                <p id="form-feedback" hidden role="status" data-design-text-token="body-sm" class="font-body text-body-sm text-on-esmeralda-tint bg-esmeralda-tint px-gutter-md py-gutter-sm rounded">
+                  Solicitud registrada. Un asesor jurídico-comercial se comunicará con usted a la brevedad.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER + AVISO DE PRIVACIDAD LEY 1581 -->
+    <footer class="bg-carbon-oscuro text-on-carbon-oscuro border-t border-border-dark pt-gutter-xl pb-44 md:pb-28">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-border-dark">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-carbon-oscuro">VIALCUPOS S.A.S.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted">
+              Comercialización directa de derechos de reposición y autorizaciones de registro para carga pesada en Colombia.
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#tipos-de-cupo" data-design-text-token="label-md" class="font-label text-label-md text-text-on-dark-muted hover:text-on-carbon-oscuro">Tipos de Cupo</a>
+            <a href="#respaldo-legal" data-design-text-token="label-md" class="font-label text-label-md text-text-on-dark-muted hover:text-on-carbon-oscuro">Respaldo Legal</a>
+            <a href="#proceso-de-venta" data-design-text-token="label-md" class="font-label text-label-md text-text-on-dark-muted hover:text-on-carbon-oscuro">Proceso de Venta</a>
+          </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted max-w-3xl text-pretty">
+            <strong class="text-on-carbon-oscuro">Aviso de Privacidad (Ley 1581 de 2012):</strong> Los datos personales suministrados en este formulario serán tratados exclusivamente por VIALCUPOS S.A.S. para gestionar su solicitud de verificación y comercialización de derechos de reposición vehicular, conforme a la normativa colombiana de protección de datos personales.
+          </p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-on-dark-muted shrink-0">
+            © 2026 VIALCUPOS S.A.S.
+          </span>
+        </div>
+
+        <!-- Enlaces Legales Desplegables -->
+        <div class="pt-gutter-md border-t border-border-dark flex flex-wrap items-center gap-gutter-md">
+          <button type="button" data-open-legal="privacidad" data-design-text-token="label-sm" class="font-label text-label-sm text-text-on-dark-muted hover:text-ambar-vial underline underline-offset-4 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">
+            Política de Privacidad
+          </button>
+          <span class="text-border-dark select-none" aria-hidden="true">|</span>
+          <button type="button" data-open-legal="terminos" data-design-text-token="label-sm" class="font-label text-label-sm text-text-on-dark-muted hover:text-ambar-vial underline underline-offset-4 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">
+            Términos y Condiciones
+          </button>
+          <span class="text-border-dark select-none" aria-hidden="true">|</span>
+          <button type="button" data-open-legal="cookies" data-design-text-token="label-sm" class="font-label text-label-sm text-text-on-dark-muted hover:text-ambar-vial underline underline-offset-4 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">
+            Política de Cookies
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- BANNER FLOTANTE DE CONSENTIMIENTO DE COOKIES -->
+  <aside id="cookie-banner" aria-label="Aviso de cookies" class="fixed bottom-0 inset-x-0 z-40 bg-carbon-oscuro text-on-carbon-oscuro border-t border-border-dark">
+    <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-on-dark-muted text-pretty">
+        Utilizamos cookies propias técnicas y analíticas para garantizar el correcto funcionamiento del sitio y mejorar tu experiencia de navegación. Puedes aceptar todas las cookies o configurar tus preferencias.
+      </p>
+      <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+        <button type="button" data-open-legal="cookies" class="font-label text-label-sm text-text-on-dark-muted hover:text-ambar-vial underline underline-offset-4 px-gutter-sm py-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial rounded">
+          Política de Cookies
+        </button>
+        <button type="button" id="cookie-essential" class="inline-flex items-center justify-center border border-border-dark text-on-carbon-oscuro hover:bg-carbon-elevado font-label text-label-md px-gutter-md py-gutter-sm rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial">
+          Solo esenciales
+        </button>
+        <button type="button" id="cookie-accept-all" class="inline-flex items-center justify-center bg-ambar-vial hover:bg-ambar-vial-hover text-on-ambar-vial font-label text-label-md px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-carbon-oscuro">
+          Aceptar todas
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL EJECUTIVO DE DOCUMENTOS LEGALES -->
+  <div id="legal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-50 bg-carbon-oscuro/80 flex items-center justify-center p-page-margin scroll-smooth">
+    <div id="legal-modal-panel" class="bg-blanco-humo text-on-blanco-humo border border-border-subtle rounded-lg max-w-2xl w-full overflow-hidden flex flex-col">
+      <!-- Cabecera Oscura -->
+      <header class="bg-carbon-oscuro text-on-carbon-oscuro px-gutter-lg py-gutter-md border-b border-border-dark flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ambar-vial uppercase tracking-wider">Cumplimiento Normativo · VIALCUPOS S.A.S.</span>
+          <h2 id="legal-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-carbon-oscuro">Documento Legal</h2>
+        </div>
+        <button type="button" id="legal-modal-close" aria-label="Cerrar documento legal" class="inline-flex items-center justify-center w-9 h-9 rounded bg-carbon-elevado text-on-carbon-oscuro border border-border-dark hover:bg-border-dark transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar-vial shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Cuerpo Blanco Humo -->
+      <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- A) MODAL 1: POLÍTICA DE TRATAMIENTO DE DATOS PERSONALES -->
+        <div id="legal-content-privacidad" hidden class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Identificación del Responsable:</strong> VIALCUPOS S.A.S., con domicilio en Colombia, correo electrónico para habeas data <span class="font-semibold text-on-surface">protecciondatos@vialcupos.com.co</span> y línea de atención +57 310 000 0000.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Datos recolectados:</strong> Únicamente los suministrados de forma voluntaria en el formulario de contacto: nombre completo, teléfono/WhatsApp, ciudad o departamento de trámite y tipo de cupo de interés.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Finalidad exclusiva del tratamiento:</strong> Contactar al titular para brindar información comercial y documental sobre la venta directa de derechos de reposición (cupos C3, C3S1 y C3S3), gestionar cotizaciones y adelantar verificaciones preliminares de viabilidad administrativa.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Derechos del Titular (Derechos ARCO):</strong> Conforme a la Ley 1581 de 2012, usted tiene derecho a conocer, actualizar, rectificar y solicitar la supresión de sus datos personales, así como revocar la autorización otorgada en cualquier momento mediante solicitud escrita al correo oficial.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Seguridad y confidencialidad:</strong> VIALCUPOS S.A.S. garantiza el resguardo de la información y se compromete a no vender, ceder ni comercializar bases de datos a terceros no autorizados.
+          </p>
+        </div>
+
+        <!-- B) MODAL 2: TÉRMINOS Y CONDICIONES DE USO -->
+        <div id="legal-content-terminos" hidden class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Objeto y alcance del sitio:</strong> Este portal tiene carácter exclusivamente informativo y de contacto comercial, orientado a la comercialización directa de derechos de reposición (cupos) para vehículos de transporte terrestre automotor de carga pesada en Colombia.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Exclusión expresa de venta de vehículos:</strong> Se aclara explícitamente que VIALCUPOS S.A.S. NO comercializa camiones, tractocamiones, remolques ni vehículos automotores físicos a través de este sitio web; la gestión recae únicamente sobre el derecho administrativo de matrícula inicial o reposición.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Ausencia de oferta vinculante:</strong> La publicación de categorías técnicas (C3, C3S1, C3S3) no constituye oferta mercantil irrevocable ni compromiso automático de asignación. Toda negociación requiere validación documental previa ante el RUNT, el Ministerio de Transporte y el organismo de tránsito correspondiente, así como la suscripción formal de contrato escrito entre las partes.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Propiedad intelectual:</strong> Todos los textos, diagramas, logotipos y la estructura gráfica de este sitio web están protegidos por la normativa vigente de derechos de autor y propiedad industrial.
+          </p>
+        </div>
+
+        <!-- C) MODAL 3: POLÍTICA DE COOKIES -->
+        <div id="legal-content-cookies" hidden class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Definición:</strong> Las cookies son pequeños archivos de texto que se almacenan en su navegador para recordar preferencias técnicas y garantizar una navegación segura y estable en la plataforma.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">1. Cookies técnicas o necesarias:</strong> Indispensables para la navegación básica, la seguridad del formulario de contacto y el registro de su preferencia de consentimiento.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">2. Cookies analíticas:</strong> Permiten realizar una medición agregada y anónima de las visitas y el rendimiento del sitio web para optimizar la experiencia del usuario.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            <strong class="text-on-surface">Gestión y desactivación:</strong> Puede bloquear, restringir o eliminar las cookies en cualquier momento desde la configuración de privacidad y seguridad de su navegador (Chrome, Edge, Safari o Firefox).
+          </p>
+        </div>
+      </div>
+
+      <footer class="px-gutter-lg py-gutter-md bg-surface border-t border-border-subtle flex justify-end">
+        <button type="button" id="legal-modal-accept" class="inline-flex items-center justify-center bg-ambar-vial hover:bg-ambar-vial-hover text-on-ambar-vial font-label text-label-md px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon-oscuro">
+          Entendido
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var links = drawer.querySelectorAll('.mobile-nav-link');
+        links.forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      var feedback = document.getElementById('form-feedback');
+      var consent = document.getElementById('legal-consent');
+      var consentError = document.getElementById('consent-error');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (consent && !consent.checked) {
+            if (consentError) consentError.removeAttribute('hidden');
+            feedback.setAttribute('hidden', '');
+            consent.focus();
+            return;
+          }
+          if (consentError) consentError.setAttribute('hidden', '');
+          feedback.removeAttribute('hidden');
+          form.reset();
+        });
+        if (consent && consentError) {
+          consent.addEventListener('change', function () {
+            if (consent.checked) consentError.setAttribute('hidden', '');
+          });
+        }
+      }
+
+      // Banner de Cookies con persistencia en localStorage
+      var STORAGE_KEY = 'vialcupos_cookie_consent';
+      var cookieBanner = document.getElementById('cookie-banner');
+      var cookieAcceptAll = document.getElementById('cookie-accept-all');
+      var cookieEssential = document.getElementById('cookie-essential');
+
+      function saveCookiePreference(value) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, value);
+        } catch (err) {}
+        if (cookieBanner) cookieBanner.setAttribute('hidden', '');
+      }
+
+      try {
+        if (window.localStorage.getItem(STORAGE_KEY) && cookieBanner) {
+          cookieBanner.setAttribute('hidden', '');
+        }
+      } catch (err) {}
+
+      if (cookieAcceptAll) {
+        cookieAcceptAll.addEventListener('click', function () {
+          saveCookiePreference('all');
+        });
+      }
+      if (cookieEssential) {
+        cookieEssential.addEventListener('click', function () {
+          saveCookiePreference('essential');
+        });
+      }
+
+      // Modales Legales
+      var modal = document.getElementById('legal-modal');
+      var modalTitle = document.getElementById('legal-modal-title');
+      var modalClose = document.getElementById('legal-modal-close');
+      var modalAccept = document.getElementById('legal-modal-accept');
+      var titles = {
+        privacidad: 'Política de Tratamiento de Datos Personales (Ley 1581 de 2012)',
+        terminos: 'Términos y Condiciones de Uso',
+        cookies: 'Política de Cookies'
+      };
+      var panels = {
+        privacidad: document.getElementById('legal-content-privacidad'),
+        terminos: document.getElementById('legal-content-terminos'),
+        cookies: document.getElementById('legal-content-cookies')
+      };
+
+      function openLegalModal(key) {
+        if (!modal || !panels[key]) return;
+        Object.keys(panels).forEach(function (k) {
+          if (panels[k]) panels[k].setAttribute('hidden', '');
+        });
+        panels[key].removeAttribute('hidden');
+        if (modalTitle && titles[key]) modalTitle.textContent = titles[key];
+        modal.removeAttribute('hidden');
+      }
+
+      function closeLegalModal() {
+        if (modal) modal.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('[data-open-legal]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          openLegalModal(trigger.getAttribute('data-open-legal'));
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener('click', closeLegalModal);
+      if (modalAccept) modalAccept.addEventListener('click', closeLegalModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeLegalModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLegalModal();
+      });
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
