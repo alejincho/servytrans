@@ -1,2 +1,0 @@
-# servytrans
-servicios y transportes
